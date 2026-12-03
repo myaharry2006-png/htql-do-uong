@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add'])) {
         try {
             $stmt = $pdo->prepare('INSERT INTO DANHMUC (TenDM, MoTa) VALUES (?, ?)');
             $stmt->execute([$tenDM, $moTa !== '' ? $moTa : null]);
-            header('Location: danhmuc.php');
+            header('Location: Categories.php');
             exit;
         } catch (PDOException $e) {
             $error = 'Tên danh mục đã tồn tại hoặc lỗi dữ liệu!';
@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
         try {
             $stmt = $pdo->prepare('UPDATE DANHMUC SET TenDM = ?, MoTa = ? WHERE MaDM = ?');
             $stmt->execute([$tenDM, $moTa !== '' ? $moTa : null, $maDM]);
-            header('Location: danhmuc.php');
+            header('Location: Categories.php');
             exit;
         } catch (PDOException $e) {
             $error = 'Tên danh mục bị trùng với danh mục khác!';
@@ -51,7 +51,7 @@ if (isset($_GET['delete'])) {
         try {
             $stmt = $pdo->prepare('DELETE FROM DANHMUC WHERE MaDM = ?');
             $stmt->execute([$maDM]);
-            header('Location: danhmuc.php');
+            header('Location: Categories.php');
             exit;
         } catch (PDOException $e) {
             $error = 'Không thể xóa danh mục đang có sản phẩm liên kết!';
@@ -83,9 +83,9 @@ $dsDanhMuc = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <h2>Quản lý danh mục</h2>
     <nav>
         <a href="index.php">Trang chủ</a> |
-        <a href="danhmuc.php">Danh mục</a> |
-        <a href="khachhang.php">Khách hàng</a> |
-        <a href="nhanvien.php">Nhân viên</a> |
+        <a href="Categories.php">Danh mục</a> |
+        <a href="Customers.php">Khách hàng</a> |
+        <a href="Employees.php">Nhân viên</a> |
         <a href="auth/logout.php">Đăng xuất</a>
     </nav>
 
@@ -99,7 +99,7 @@ $dsDanhMuc = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <input type="text" name="MoTa" placeholder="Mô tả" value="<?= htmlspecialchars($editRow['MoTa'] ?? '') ?>">
         <?php if ($editRow): ?>
             <button type="submit" name="update">Cập nhật</button>
-            <a href="danhmuc.php">Hủy</a>
+            <a href="Categories.php">Hủy</a>
         <?php else: ?>
             <button type="submit" name="add">Thêm danh mục</button>
         <?php endif; ?>
@@ -118,8 +118,8 @@ $dsDanhMuc = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <td><?= htmlspecialchars($row['TenDM']) ?></td>
             <td><?= htmlspecialchars($row['MoTa'] ?? '') ?></td>
             <td>
-                <a href="danhmuc.php?edit=<?= (int)$row['MaDM'] ?>">Sửa</a> |
-                <a href="danhmuc.php?delete=<?= (int)$row['MaDM'] ?>" onclick="return confirm('Xóa danh mục này?')">Xóa</a>
+                <a href="Categories.php?edit=<?= (int)$row['MaDM'] ?>">Sửa</a> |
+                <a href="Categories.php?delete=<?= (int)$row['MaDM'] ?>" onclick="return confirm('Xóa danh mục này?')">Xóa</a>
             </td>
         </tr>
         <?php endforeach; ?>
