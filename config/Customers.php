@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add'])) {
                 $email !== '' ? $email : null,
                 $diemTichLuy
             ]);
-            header('Location: khachhang.php');
+            header('Location: Customers.php');
             exit;
         } catch (PDOException $e) {
             $error = 'Số điện thoại đã tồn tại trong hệ thống!';
@@ -51,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
                 $diemTichLuy,
                 $maKH
             ]);
-            header('Location: khachhang.php');
+            header('Location: Customers.php');
             exit;
         } catch (PDOException $e) {
             $error = 'Số điện thoại bị trùng với khách hàng khác!';
@@ -66,7 +66,7 @@ if (isset($_GET['delete'])) {
         try {
             $stmt = $pdo->prepare('DELETE FROM KHACHHANG WHERE MaKH = ?');
             $stmt->execute([$maKH]);
-            header('Location: khachhang.php');
+            header('Location: Customers.php');
             exit;
         } catch (PDOException $e) {
             $error = 'Không thể xóa khách hàng đã có hóa đơn giao dịch!';
@@ -98,9 +98,9 @@ $dsKhachHang = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <h2>Quản lý khách hàng</h2>
     <nav>
         <a href="index.php">Trang chủ</a> |
-        <a href="danhmuc.php">Danh mục</a> |
-        <a href="khachhang.php">Khách hàng</a> |
-        <a href="nhanvien.php">Nhân viên</a> |
+        <a href="Categories.php">Danh mục</a> |
+        <a href="Customers.php">Khách hàng</a> |
+        <a href="Employees.php">Nhân viên</a> |
         <a href="auth/logout.php">Đăng xuất</a>
     </nav>
 
@@ -116,7 +116,7 @@ $dsKhachHang = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <input type="number" name="DiemTichLuy" placeholder="Điểm tích lũy" min="0" value="<?= (int)($editRow['DiemTichLuy'] ?? 0) ?>">
         <?php if ($editRow): ?>
             <button type="submit" name="update">Cập nhật</button>
-            <a href="khachhang.php">Hủy</a>
+            <a href="Customers.php">Hủy</a>
         <?php else: ?>
             <button type="submit" name="add">Thêm khách hàng</button>
         <?php endif; ?>
@@ -139,8 +139,8 @@ $dsKhachHang = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <td><?= htmlspecialchars($row['Email'] ?? '') ?></td>
             <td><?= (int)$row['DiemTichLuy'] ?></td>
             <td>
-                <a href="khachhang.php?edit=<?= (int)$row['MaKH'] ?>">Sửa</a> |
-                <a href="khachhang.php?delete=<?= (int)$row['MaKH'] ?>" onclick="return confirm('Xóa khách hàng này?')">Xóa</a>
+                <a href="Customers.php?edit=<?= (int)$row['MaKH'] ?>">Sửa</a> |
+                <a href="Customers.php?delete=<?= (int)$row['MaKH'] ?>" onclick="return confirm('Xóa khách hàng này?')">Xóa</a>
             </td>
         </tr>
         <?php endforeach; ?>
