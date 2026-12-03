@@ -34,7 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add'])) {
                 $matKhau,
                 $vaiTro
             ]);
-            header('Location: nhanvien.php');
+            header('Location: Employees.php');
             exit;
         } catch (PDOException $e) {
             $error = 'Tên đăng nhập, SĐT hoặc Email đã tồn tại!';
@@ -87,7 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
                     $maNV
                 ]);
             }
-            header('Location: nhanvien.php');
+            header('Location: Employees.php');
             exit;
         } catch (PDOException $e) {
             $error = 'Tên đăng nhập, SĐT hoặc Email bị trùng với nhân viên khác!';
@@ -102,7 +102,7 @@ if (isset($_GET['delete'])) {
         try {
             $stmt = $pdo->prepare('DELETE FROM NHANVIEN WHERE MaNV = ?');
             $stmt->execute([$maNV]);
-            header('Location: nhanvien.php');
+            header('Location: Employees.php');
             exit;
         } catch (PDOException $e) {
             $error = 'Không thể xóa nhân viên đang có dữ liệu liên kết!';
@@ -134,9 +134,9 @@ $dsNhanVien = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <h2>Quản lý nhân viên</h2>
     <nav>
         <a href="index.php">Trang chủ</a> |
-        <a href="danhmuc.php">Danh mục</a> |
-        <a href="khachhang.php">Khách hàng</a> |
-        <a href="nhanvien.php">Nhân viên</a> |
+        <a href="Categories.php">Danh mục</a> |
+        <a href="Customers.php">Khách hàng</a> |
+        <a href="Employees.php">Nhân viên</a> |
         <a href="auth/logout.php">Đăng xuất</a>
     </nav>
 
@@ -162,7 +162,7 @@ $dsNhanVien = $stmt->fetchAll(PDO::FETCH_ASSOC);
         </select>
         <?php if ($editRow): ?>
             <button type="submit" name="update">Cập nhật</button>
-            <a href="nhanvien.php">Hủy</a>
+            <a href="Employees.php">Hủy</a>
         <?php else: ?>
             <button type="submit" name="add">Thêm nhân viên</button>
         <?php endif; ?>
@@ -189,8 +189,8 @@ $dsNhanVien = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <td><?= htmlspecialchars($row['TenDangNhap']) ?></td>
             <td><?= htmlspecialchars($row['VaiTro']) ?></td>
             <td>
-                <a href="nhanvien.php?edit=<?= (int)$row['MaNV'] ?>">Sửa</a> |
-                <a href="nhanvien.php?delete=<?= (int)$row['MaNV'] ?>" onclick="return confirm('Xóa nhân viên này?')">Xóa</a>
+                <a href="Employees.php?edit=<?= (int)$row['MaNV'] ?>">Sửa</a> |
+                <a href="Employees.php?delete=<?= (int)$row['MaNV'] ?>" onclick="return confirm('Xóa nhân viên này?')">Xóa</a>
             </td>
         </tr>
         <?php endforeach; ?>
