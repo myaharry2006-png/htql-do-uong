@@ -1,0 +1,142 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    font-family: Arial, sans-serif;
+    background: #f5efe6;
+    color: #49372b;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 20px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+h1, h2 {
+    text-align: center;
+    color: #795438;
+}
+
+h1 {
+    margin-bottom: 30px;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+input {
+    padding: 11px;
+    border: 1px solid #d8c5b2;
+    border-radius: 6px;
+    margin: 5px 0;
+}
+
+button, .btn-add, .btn-edit,
+.btn-delete, .btn-back {
+    display: inline-block;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button, .btn-add {
+    background: #795438;
+    color: white;
+}
+
+.btn-edit {
+    background: #d9a441;
+    color: white;
+}
+
+.btn-delete {
+    background: #b94b42;
+    color: white;
+}
+
+.btn-back {
+    background: #777;
+    color: white;
+}
+
+button:hover, .btn-add:hover {
+    opacity: 0.85;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+}
+
+th, td {
+    padding: 13px 10px;
+    border: 1px solid #e5d9cc;
+    text-align: center;
+}
+
+th {
+    background: #795438;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #faf5ef;
+}
+
+.form-container {
+    max-width: 550px;
+    margin: 30px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.form-container label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.form-container input {
+    width: 100%;
+    padding: 12px;
+}
+
+.form-container button {
+    margin-top: 20px;
+}
+
+.delete-form {
+    display: inline;
+}
+
+.error {
+    color: red;
+    text-align: center;
+}
+
+.footer {
+    text-align: center;
+    color: #90755e;
+    margin-top: 30px;
+}
