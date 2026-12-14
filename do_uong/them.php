@@ -127,22 +127,115 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     }
 }
-?>
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <title>Thêm đồ uống</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        .field-group { margin-bottom: 14px; }
-        .field-group label { display: block; font-weight: 600; margin-bottom: 6px; }
-        .field-group select, .field-group input { width: 100%; padding: 8px 10px; box-sizing: border-box; margin-bottom: 6px; }
-        .error { color: #c0392b; font-weight: 600; }
-    </style>
-</head>
-<body>
+$base_url = '../';
+$role = $_SESSION['user']['VaiTro'] ?? 'Staff';
+
+$allowed = [
+    'Admin'           => ['Trang chủ', 'Quản lý đồ uống', 'Danh mục & kho','Nhập hàng', 'Đơn hàng', 'Thanh toán', 'Hóa đơn', 'Thống kê doanh thu', 'Quản lý tài khoản'],
+    'Manager'         => ['Trang chủ', 'Quản lý đồ uống', 'Danh mục & kho', 'Đơn hàng', 'Thống kê doanh thu'],
+    'Staff'           => ['Trang chủ', 'Đơn hàng', 'Thanh toán'],
+    'Warehouse Staff' => ['Trang chủ', 'Danh mục & kho','Nhập hàng'],
+];
+
+$menus = $allowed[$role] ?? ['Trang chủ'];
+$currentMenu = 'Quản lý đồ uống';
+
+require_once '../config/layout_header.php';
+?>
+<style>
+  .form-container {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 28px 32px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .form-container h2 {
+    margin: 0 0 22px;
+    font-size: 20px;
+    color: #1d5c73;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 12px;
+    text-align: left;
+  }
+  .form-container form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 22px;
+  }
+  .field-group {
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  /* Các mục cuối như Hình ảnh hoặc nút bấm chiếm trọn 2 cột */
+  .field-group:nth-last-child(2),
+  .form-container form > button,
+  .form-container form > .btn-group,
+  .form-container form > div:last-child {
+    grid-column: 1 / -1;
+  }
+  .field-group label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #334155;
+  }
+  .field-group select,
+  .field-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    background: #f8fafc;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+  }
+  .field-group input[type="text"],
+  .field-group input[type="number"] {
+    background: #ffffff;
+  }
+  .field-group select:focus,
+  .field-group input:focus {
+    outline: none;
+    border-color: #1d5c73;
+    box-shadow: 0 0 0 3px rgba(29, 92, 115, 0.12);
+  }
+  .form-container button[type="submit"] {
+    background: #1d5c73;
+    color: #ffffff;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .form-container button[type="submit"]:hover {
+    background: #16485a;
+  }
+  .error {
+    color: #c0392b;
+    background: #fdecea;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 768px) {
+    .form-container form {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
 <div class="form-container">
     <h2>THÊM ĐỒ UỐNG</h2>
 
@@ -253,5 +346,3 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <a href="index.php" class="btn-back">Quay lại</a>
     </form>
 </div>
-</body>
-</html>

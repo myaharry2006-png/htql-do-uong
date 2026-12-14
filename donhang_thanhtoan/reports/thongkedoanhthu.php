@@ -237,10 +237,10 @@ if ($loai === 'ngay') {
 $role = $_SESSION['user']['VaiTro'] ?? 'Staff';
 
 $allowed = [
-    'Admin'           => ['Trang chủ', 'Quản lý đồ uống', 'Danh mục & kho', 'Đơn hàng', 'Thanh toán', 'Hóa đơn', 'Thống kê doanh thu', 'Quản lý tài khoản'],
+    'Admin'           => ['Trang chủ', 'Quản lý đồ uống', 'Danh mục & kho','Nhập hàng', 'Đơn hàng', 'Thanh toán', 'Hóa đơn', 'Thống kê doanh thu', 'Quản lý tài khoản'],
     'Manager'         => ['Trang chủ', 'Quản lý đồ uống', 'Danh mục & kho', 'Đơn hàng', 'Thống kê doanh thu'],
     'Staff'           => ['Trang chủ', 'Đơn hàng', 'Thanh toán'],
-    'Warehouse Staff' => ['Trang chủ', 'Danh mục & kho'],
+    'Warehouse Staff' => ['Trang chủ', 'Danh mục & kho','Nhập hàng'],
 ];
 
 $menus = $allowed[$role] ?? ['Trang chủ'];

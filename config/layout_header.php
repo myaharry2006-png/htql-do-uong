@@ -16,6 +16,7 @@ $headerMenuRoutes = $menuRoutes ?? [
     'Trang chủ'          => $base_url . '/index.php',
     'Quản lý đồ uống'   => $base_url . '/do_uong/index.php',
     'Danh mục & kho'     => $base_url . '/danhmuc_kho/config/Categories.php',
+    'Nhập hàng'         => $base_url . '/danhmuc_kho/nhaphang.php',
     'Đơn hàng'           => $base_url . '/donhang_thanhtoan/orders/taodonhang.php',
     'Thanh toán'         => $base_url . '/donhang_thanhtoan/payments/thanhtoan.php',
     'Hóa đơn'            => $base_url . '/donhang_thanhtoan/invoices/danhsachhoadon.php',

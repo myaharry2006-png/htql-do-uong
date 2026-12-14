@@ -258,6 +258,7 @@ $menuRoutes = [
     'Trang chủ'          => '../../index.php',
     'Quản lý đồ uống'   => '../../do_uong/index.php',
     'Danh mục & kho'     => 'Categories.php',
+     'Nhập hàng'         => '../../danhmuc_kho/nhaphang.php',
     'Đơn hàng'           => '../../donhang_thanhtoan/orders/taodonhang.php',
     'Thống kê doanh thu' => '../../donhang_thanhtoan/reports/thongkedoanhthu.php',
     'Hóa đơn'            => '../../donhang_thanhtoan/invoices/danhsachhoadon.php',
@@ -265,10 +266,10 @@ $menuRoutes = [
 ];
 
 $allowed = [
-    'Admin'           => ['Trang chủ', 'Quản lý đồ uống', 'Danh mục & kho', 'Đơn hàng', 'Thanh toán', 'Hóa đơn', 'Thống kê doanh thu', 'Quản lý tài khoản'],
+    'Admin'           => ['Trang chủ', 'Quản lý đồ uống', 'Danh mục & kho','Nhập hàng', 'Đơn hàng', 'Thanh toán', 'Hóa đơn', 'Thống kê doanh thu', 'Quản lý tài khoản'],
     'Manager'         => ['Trang chủ', 'Quản lý đồ uống', 'Danh mục & kho', 'Đơn hàng', 'Thống kê doanh thu'],
     'Staff'           => ['Trang chủ', 'Đơn hàng', 'Thanh toán'],
-    'Warehouse Staff' => ['Trang chủ', 'Danh mục & kho'],
+    'Warehouse Staff' => ['Trang chủ', 'Danh mục & kho','Nhập hàng'],
 ];
 
 $menus = $allowed[$role] ?? ['Trang chủ', 'Danh mục & kho'];

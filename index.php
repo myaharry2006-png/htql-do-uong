@@ -24,6 +24,7 @@ $menuRoutes = [
     'Trang chủ'          => $base_url . '/index.php',
     'Quản lý đồ uống'   => $base_url . '/do_uong/index.php',
     'Danh mục & kho'     => $base_url . '/danhmuc_kho/config/Categories.php',
+     'Nhập hàng'         => $base_url . '/danhmuc_kho/nhaphang.php',
     'Đơn hàng'           => $base_url . '/donhang_thanhtoan/orders/taodonhang.php',
     'Thanh toán'         => $base_url . '/donhang_thanhtoan/payments/thanhtoan.php',
     'Hóa đơn'            => $base_url . '/donhang_thanhtoan/invoices/danhsachhoadon.php',
@@ -35,10 +36,10 @@ $pageTitle = 'Trang chủ - QLCuaHang';
 $role = $_SESSION['user']['VaiTro'] ?? 'Staff';
 
 $allowed = [
-    'Admin'           => ['Trang chủ', 'Quản lý đồ uống', 'Danh mục & kho', 'Đơn hàng', 'Thanh toán', 'Hóa đơn', 'Thống kê doanh thu', 'Quản lý tài khoản'],
+    'Admin'           => ['Trang chủ', 'Quản lý đồ uống', 'Danh mục & kho','Nhập hàng', 'Đơn hàng', 'Thanh toán', 'Hóa đơn', 'Thống kê doanh thu', 'Quản lý tài khoản'],
     'Manager'         => ['Trang chủ', 'Quản lý đồ uống', 'Danh mục & kho', 'Đơn hàng', 'Thống kê doanh thu'],
     'Staff'           => ['Trang chủ', 'Đơn hàng', 'Thanh toán'],
-    'Warehouse Staff' => ['Trang chủ', 'Danh mục & kho'],
+    'Warehouse Staff' => ['Trang chủ', 'Danh mục & kho','Nhập hàng'],
 ];
 
 $menus = $allowed[$role] ?? ['Trang chủ'];
